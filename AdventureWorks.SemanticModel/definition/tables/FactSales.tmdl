@@ -25,6 +25,38 @@ table FactSales
 		formatString: #,0
 		lineageTag: 14c6236a-4e82-4e1d-9e76-7e5356fd7066
 
+	measure 'Rang Produit (Marge)' =
+			
+			IF(
+			    ISINSCOPE(DimProduct[NomProduit]),
+			    RANKX(
+			        ALLSELECTED(DimProduct[NomProduit]),
+			        [Marge brute],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		lineageTag: 6e12fd2b-bb43-4c53-8381-a4f56b684c1b
+
+	measure 'Marge Top 10' =
+			
+			CALCULATE(
+			    [Marge brute],
+			    KEEPFILTERS(
+			        TOPN(
+			            10,
+			            ALLSELECTED(DimProduct[NomProduit]),
+			            [Marge brute],
+			            DESC
+			        )
+			    )
+			)
+		lineageTag: 74167f19-8e21-4c16-b645-a6e53d22b427
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column SalesOrderNumber
 		dataType: string
 		lineageTag: e7a69595-aed5-490e-bde4-28052f9f0831
@@ -155,4 +187,8 @@ table FactSales
 				    Typed = Table.TransformColumnTypes(ReplacedNulls, {{"SalesOrderNumber", type text}, {"SalesOrderLineNumber", Int64.Type}, {"OrderDate", type date}, {"DueDate", type date}, {"ShipDate", type date}, {"ProductKey", Int64.Type}, {"ResellerKey", Int64.Type}, {"PromotionKey", Int64.Type}, {"EmployeeKey", Int64.Type}, {"SalesTerritoryKey", Int64.Type}, {"OrderQuantity", Int64.Type}, {"UnitPrice", type number}, {"TotalProductCost", type number}, {"SalesAmount", type number}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
 

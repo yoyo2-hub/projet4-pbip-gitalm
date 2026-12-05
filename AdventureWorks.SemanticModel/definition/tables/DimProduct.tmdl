@@ -82,6 +82,24 @@ table DimProduct
 		summarizeBy: none
 		sourceColumn: EnglishProductCategoryName
 
+	column NomProduit
+		dataType: string
+		lineageTag: bef6077a-ed5f-4970-a798-c075162e494a
+		summarizeBy: none
+		sourceColumn: NomProduit
+
+		annotation SummarizationSetBy = Automatic
+
+	column MargeUnitaireTheorique
+		dataType: double
+		lineageTag: 34b8b95d-a8a2-40ae-a494-f29b5d20305e
+		summarizeBy: sum
+		sourceColumn: MargeUnitaireTheorique
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition DimProduct = m
 		mode: import
 		source =
@@ -90,7 +108,18 @@ table DimProduct
 				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    SelectedCols = Table.SelectColumns(PromotedHeaders, {"ProductKey", "ProductAlternateKey", "EnglishProductName", "FrenchProductName", "StandardCost", "FinishedGoodsFlag", "Color", "ListPrice", "ProductLine", "ModelName", "Status", "EnglishProductSubcategoryName", "EnglishProductCategoryName"}),
 				    CleanedBlanks = Table.ReplaceValue(SelectedCols, "", null, Replacer.ReplaceValue, {"EnglishProductSubcategoryName", "EnglishProductCategoryName", "ProductLine", "ModelName", "FrenchProductName"}),
-				    Typed = Table.TransformColumnTypes(CleanedBlanks, {{"ProductKey", Int64.Type}, {"ProductAlternateKey", type text}, {"EnglishProductName", type text}, {"FrenchProductName", type text}, {"StandardCost", type number}, {"FinishedGoodsFlag", type logical}, {"Color", type text}, {"ListPrice", type number}, {"ProductLine", type text}, {"ModelName", type text}, {"Status", type text}, {"EnglishProductSubcategoryName", type text}, {"EnglishProductCategoryName", type text}}, "en-US")
+				    Typed = Table.TransformColumnTypes(CleanedBlanks, {{"ProductKey", Int64.Type}, {"ProductAlternateKey", type text}, {"EnglishProductName", type text}, {"FrenchProductName", type text}, {"StandardCost", type number}, {"FinishedGoodsFlag", type logical}, {"Color", type text}, {"ListPrice", type number}, {"ProductLine", type text}, {"ModelName", type text}, {"Status", type text}, {"EnglishProductSubcategoryName", type text}, {"EnglishProductCategoryName", type text}}, "en-US"),
+				    Personnalisé1 = Typed,
+				    Personnalisé2 = Personnalisé1,
+				    #"Personnalisée ajoutée" = Table.AddColumn(Personnalisé2, "NomProduit", each if [FrenchProductName] <> null and [FrenchProductName] <> "" then [FrenchProductName] else [EnglishProductName]),
+				    #"Personnalisée ajoutée1" = Table.AddColumn(#"Personnalisée ajoutée", "MargeUnitaireTheorique", each (if [ListPrice] = null then 0 else [ListPrice]) - (if [StandardCost] = null then 0 else [StandardCost])),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Personnalisée ajoutée1",{"MargeUnitaireTheorique"}),
+				    #"Personnalisée ajoutée2" = Table.AddColumn(#"Colonnes supprimées", "MargeUnitaireTheorique", each (if [ListPrice] = null then 0 else [ListPrice]) - (if [StandardCost] = null then 0 else [StandardCost])),
+				    #"Type modifié" = Table.TransformColumnTypes(#"Personnalisée ajoutée2",{{"MargeUnitaireTheorique", type number}})
 				in
-				    Typed
+				    #"Type modifié"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
 

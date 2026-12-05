@@ -1,6 +1,16 @@
 table ColorFormats
 	lineageTag: 2522d95f-1090-4554-b3a1-fca8210243a5
 
+	measure 'Couleur Fond Dynamique' =
+			
+			SELECTEDVALUE(ColorFormats[Background Color Format], "#CCCCCC")
+		lineageTag: a8e9a693-0887-462b-8a3e-3fa29f7f3e58
+
+	measure 'Couleur Texte Dynamique' =
+			
+			SELECTEDVALUE(ColorFormats[Font Color Format], "#000000")
+		lineageTag: 444d686b-6a40-4bd5-bad6-1d0e1802b04b
+
 	column Color
 		dataType: string
 		isKey

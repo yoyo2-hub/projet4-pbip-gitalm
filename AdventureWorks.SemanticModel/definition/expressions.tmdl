@@ -1,7 +1,9 @@
-expression DataFolderPath = "C:\Users\LENOVO\Desktop\AdventureWorks-PowerBI\Base_AdventureWorks" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression DataFolderPath = "C:\Users\LENOVO\Desktop\AdventurWorks_BI\projet4-pbip-gitalm\Base_AdventureWorks" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: c1b06f48-7ff9-4e63-b67b-1aaed1755568
 
 	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
 
 expression 'Erreurs dans FactSales' =
 		let
@@ -25,4 +27,25 @@ expression 'Erreurs dans FactSales' =
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
+
+expression 'Erreurs dans FactSales (2)' =
+		let
+		Source = FactSales,
+		  #"Incompatibilités de types détectées" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Source, Table.ColumnsOfType(Source, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "Le type de la valeur ne correspond pas à celui de la colonne.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Source, pairs),
+		  #"Index ajouté" = Table.AddIndexColumn(#"Incompatibilités de types détectées", "Numéro de ligne" ,1),
+		  #"Conserver les erreurs" = Table.SelectRowsWithErrors(#"Index ajouté", {"SalesOrderNumber", "SalesOrderLineNumber", "OrderDate", "DueDate", "ShipDate", "ProductKey", "ResellerKey", "PromotionKey", "EmployeeKey", "SalesTerritoryKey", "OrderQuantity", "UnitPrice", "TotalProductCost", "SalesAmount"}),
+		  #"Colonnes permutées" = Table.ReorderColumns(#"Conserver les erreurs", {"Numéro de ligne", "SalesOrderNumber", "SalesOrderLineNumber", "OrderDate", "DueDate", "ShipDate", "ProductKey", "ResellerKey", "PromotionKey", "EmployeeKey", "SalesTerritoryKey", "OrderQuantity", "UnitPrice", "TotalProductCost", "SalesAmount"})
+		in
+		  #"Colonnes permutées"
+	lineageTag: d3394e0b-e50a-4d90-ab0e-b0199d49edce
+	queryGroup: 'Erreurs des requêtes – 05/12/2026 12:47:02'
+
+	annotation PBI_NavigationStepName = Navigation
 
