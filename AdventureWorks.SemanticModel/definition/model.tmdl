@@ -11,7 +11,12 @@ queryGroup 'Erreurs des requêtes – 02/12/2026 00:48:18'
 
 	annotation PBI_QueryGroupOrder = 0
 
-annotation PBI_QueryOrder = ["FactSales","DimProduct","DimEmployee","DimReseller","DimSalesTerritory","DimEmployeeSalesTerritory","ColorFormats","ResellerSalesTargets","DataFolderPath","Erreurs dans FactSales"]
+/// Erreurs dans les requêtes qui ont été chargées sur 05/12/2026 12:47:02.
+queryGroup 'Erreurs des requêtes – 05/12/2026 12:47:02'
+
+	annotation PBI_QueryGroupOrder = 1
+
+annotation PBI_QueryOrder = ["FactSales","DimProduct","DimEmployee","DimReseller","DimSalesTerritory","DimEmployeeSalesTerritory","ColorFormats","ResellerSalesTargets","DataFolderPath","Erreurs dans FactSales","Erreurs dans FactSales (2)"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
