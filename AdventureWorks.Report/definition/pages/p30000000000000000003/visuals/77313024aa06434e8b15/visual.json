@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "77313024aa06434e8b15",
+  "position": {
+    "x": 480,
+    "y": 270,
+    "z": 6002,
+    "height": 450,
+    "width": 407.5,
+    "tabOrder": 6002
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "AnnéeMois"
+                }
+              },
+              "queryRef": "DimDate.AnnéeMois",
+              "nativeQueryRef": "AnnéeMois",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ColorFormats"
+                    }
+                  },
+                  "Property": "Taux Atteinte Commercial (%)"
+                }
+              },
+              "queryRef": "ColorFormats.Taux Atteinte Commercial (%)",
+              "nativeQueryRef": "Taux Atteinte Commercial (%)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
