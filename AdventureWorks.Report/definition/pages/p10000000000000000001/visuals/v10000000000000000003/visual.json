@@ -1,19 +1,37 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "v10000000000000000003",
   "position": {
-    "x": 24,
-    "y": 96,
+    "x": 23.75,
+    "y": 80,
     "z": 3000,
-    "height": 130,
-    "width": 390,
+    "height": 161.25,
+    "width": 462.5,
     "tabOrder": 3000
   },
   "visual": {
-    "visualType": "card",
+    "visualType": "kpi",
     "query": {
       "queryState": {
-        "Values": {
+        "Goal": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSales"
+                    }
+                  },
+                  "Property": "CA N-1"
+                }
+              },
+              "queryRef": "FactSales.CA N-1",
+              "nativeQueryRef": "CA N-1"
+            }
+          ]
+        },
+        "Indicator": {
           "projections": [
             {
               "field": {
@@ -28,6 +46,24 @@
               },
               "queryRef": "FactSales.Chiffre d'affaires",
               "nativeQueryRef": "Chiffre d'affaires"
+            }
+          ]
+        },
+        "TrendLine": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "AnnéeMois"
+                }
+              },
+              "queryRef": "DimDate.AnnéeMois",
+              "nativeQueryRef": "AnnéeMois"
             }
           ]
         }
