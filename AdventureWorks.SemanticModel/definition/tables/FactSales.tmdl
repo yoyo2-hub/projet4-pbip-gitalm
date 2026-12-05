@@ -100,6 +100,68 @@ table FactSales
 		formatString: 0.00\ %;-0.00\ %;0.00\ %
 		lineageTag: 212c89c1-5881-4e91-b76d-69fab1c32a47
 
+	measure 'Délai moyen expédition (jours)' =
+			
+			AVERAGEX(
+			    FILTER(
+			        FactSales,
+			        NOT ISBLANK(FactSales[ShipDate]) && NOT ISBLANK(FactSales[OrderDate])
+			    ),
+			    DATEDIFF(FactSales[OrderDate], FactSales[ShipDate], DAY)
+			)
+		formatString: 0.00
+		lineageTag: b1a6ca6f-3031-43b2-bbc6-9baea7ee046d
+
+	measure 'Taux OTD (%)' =
+			
+			VAR LignesMesurees =
+			    COUNTROWS(
+			        FILTER(
+			            FactSales,
+			            NOT ISBLANK(FactSales[ShipDate]) && NOT ISBLANK(FactSales[DueDate])
+			        )
+			    )
+			VAR LignesALHeure =
+			    COUNTROWS(
+			        FILTER(
+			            FactSales,
+			            NOT ISBLANK(FactSales[ShipDate]) &&
+			            NOT ISBLANK(FactSales[DueDate]) &&
+			            FactSales[ShipDate] <= FactSales[DueDate]
+			        )
+			    )
+			RETURN
+			DIVIDE(LignesALHeure, LignesMesurees)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: d5dbe5a9-9c33-4382-827a-c672ebf864cd
+
+	measure 'Commandes en retard' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(FactSales[SalesOrderNumber]),
+			    FILTER(
+			        FactSales,
+			        NOT ISBLANK(FactSales[ShipDate]) &&
+			        NOT ISBLANK(FactSales[DueDate]) &&
+			        FactSales[ShipDate] > FactSales[DueDate]
+			    )
+			)
+		formatString: 0
+		lineageTag: 30802f98-a8c9-4485-88c6-3566aa70711d
+
+	measure 'Cible OTD' = 0.95
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 4edaeabc-b039-4fdc-9659-f0d51983852c
+
+	measure 'Contribution (%)' =
+			
+			DIVIDE(
+			    [Chiffre d'affaires],
+			    CALCULATE([Chiffre d'affaires], ALLSELECTED())
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 9b41147b-b15d-4855-88e7-ad99abee96ce
+
 	column SalesOrderNumber
 		dataType: string
 		lineageTag: e7a69595-aed5-490e-bde4-28052f9f0831
