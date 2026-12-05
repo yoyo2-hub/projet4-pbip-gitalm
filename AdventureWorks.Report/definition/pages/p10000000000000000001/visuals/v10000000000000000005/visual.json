@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "v10000000000000000005",
   "position": {
     "x": 866,
@@ -10,10 +10,28 @@
     "tabOrder": 5000
   },
   "visual": {
-    "visualType": "card",
+    "visualType": "kpi",
     "query": {
       "queryState": {
-        "Values": {
+        "Goal": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSales"
+                    }
+                  },
+                  "Property": "Commandes N-1"
+                }
+              },
+              "queryRef": "FactSales.Commandes N-1",
+              "nativeQueryRef": "Commandes N-1"
+            }
+          ]
+        },
+        "Indicator": {
           "projections": [
             {
               "field": {
@@ -28,6 +46,24 @@
               },
               "queryRef": "FactSales.Nombre de commandes",
               "nativeQueryRef": "Nombre de commandes"
+            }
+          ]
+        },
+        "TrendLine": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "AnnéeMois"
+                }
+              },
+              "queryRef": "DimDate.AnnéeMois",
+              "nativeQueryRef": "AnnéeMois"
             }
           ]
         }

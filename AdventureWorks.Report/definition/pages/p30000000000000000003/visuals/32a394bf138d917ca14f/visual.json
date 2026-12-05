@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "v30000000000000000002",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "32a394bf138d917ca14f",
   "position": {
-    "x": 960,
-    "y": 16,
-    "z": 2000,
-    "height": 64,
-    "width": 296,
-    "tabOrder": 2000
+    "x": 817.5,
+    "y": 30,
+    "z": 6000,
+    "height": 100,
+    "width": 461.66666666666669,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimDate"
+                      "Entity": "DimEmployee"
                     }
                   },
-                  "Property": "Année"
+                  "Property": "FullName"
                 }
               },
-              "queryRef": "DimDate.Année",
-              "nativeQueryRef": "Année",
+              "queryRef": "DimEmployee.FullName",
+              "nativeQueryRef": "FullName",
               "active": true
             }
           ]
@@ -41,13 +41,19 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "'Basic'"
                 }
               }
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

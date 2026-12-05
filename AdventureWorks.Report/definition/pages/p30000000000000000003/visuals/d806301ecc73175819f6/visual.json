@@ -1,0 +1,89 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "d806301ecc73175819f6",
+  "position": {
+    "x": 912.5,
+    "y": 392.5,
+    "z": 5000,
+    "height": 328.33333333333337,
+    "width": 368.33333333333337,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "FullName"
+                }
+              },
+              "queryRef": "DimEmployee.FullName",
+              "nativeQueryRef": "FullName",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ColorFormats"
+                    }
+                  },
+                  "Property": "Objectif Commercial"
+                }
+              },
+              "queryRef": "ColorFormats.Objectif Commercial",
+              "nativeQueryRef": "Objectif Commercial"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ColorFormats"
+                    }
+                  },
+                  "Property": "CA Réalisé Commercial"
+                }
+              },
+              "queryRef": "ColorFormats.CA Réalisé Commercial",
+              "nativeQueryRef": "CA Réalisé Commercial"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ColorFormats"
+                  }
+                },
+                "Property": "Objectif Commercial"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

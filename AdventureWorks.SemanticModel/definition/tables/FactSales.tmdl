@@ -13,7 +13,7 @@ table FactSales
 		formatString: $#,0.00;($#,0.00);$#,0.00
 		lineageTag: d12edaad-cbf0-40bb-abe8-19ad6eab89c6
 
-	measure 'Taux de marge (%)' = DIVIDE([Marge brute], [Chiffre d'affaires])
+	measure 'Taux de marge (%)' = DIVIDE([Marge brute corrigée], [Chiffre d'affaires])
 		formatString: 0.0%
 		lineageTag: cee7c314-3c43-4f45-b960-d1c8a82fc34f
 
@@ -25,6 +25,7 @@ table FactSales
 		formatString: #,0
 		lineageTag: 14c6236a-4e82-4e1d-9e76-7e5356fd7066
 
+<<<<<<< HEAD
 	measure 'Rang Produit (Marge)' =
 			
 			IF(
@@ -57,6 +58,51 @@ table FactSales
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+=======
+	measure 'Coût total (réel ou estimé)' = SUM(FactSales[CoûtLigneCorrigé])
+		lineageTag: 067abda4-baab-49a2-ae80-81242e97e6fd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Marge brute corrigée' = [Chiffre d'affaires] - [Coût total (réel ou estimé)]
+		lineageTag: 7b70d82f-8afe-4114-bf69-537bbda08eec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CA N-1' = CALCULATE([Chiffre d'affaires], SAMEPERIODLASTYEAR(DimDate[Date]))
+		lineageTag: dea4b727-e19a-422a-b394-8dbe66062c6a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Variation CA YoY (%)' = DIVIDE([Chiffre d'affaires] - [CA N-1], [CA N-1])
+		lineageTag: 3d4a9bc5-a702-423d-aa96-678e4994d824
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Mesure
+		lineageTag: 970a4037-0e5b-43b0-864d-497a29a4f37d
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Marge N-1' = CALCULATE([Marge brute corrigée], SAMEPERIODLASTYEAR(DimDate[Date]))
+		lineageTag: 8b441a13-f350-41f6-946d-8e9c7117ed48
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Variation Marge YoY (%)' = DIVIDE([Marge brute corrigée] - [Marge N-1], [Marge N-1])
+		lineageTag: 7a8a1257-7c30-42c2-8309-38eb04fd6250
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Commandes N-1' = CALCULATE([Nombre de commandes], SAMEPERIODLASTYEAR(DimDate[Date]))
+		formatString: 0
+		lineageTag: dbb2c19a-dc81-484b-909b-015c31b5c13d
+
+	measure 'Variation Commandes YoY (%)' = DIVIDE([Nombre de commandes] - [Commandes N-1], [Commandes N-1])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 212c89c1-5881-4e91-b76d-69fab1c32a47
+
+>>>>>>> origin/main
 	column SalesOrderNumber
 		dataType: string
 		lineageTag: e7a69595-aed5-490e-bde4-28052f9f0831
@@ -173,6 +219,21 @@ table FactSales
 		lineageTag: 12f34701-4b76-4e21-909f-c3e20dbbfebb
 		summarizeBy: sum
 		sourceColumn: SalesAmount
+
+	column EstCoûtEstimé = ISBLANK(FactSales[TotalProductCost])
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 21d376ac-46f3-4082-825a-bf2ef6d1bc7c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoûtLigneCorrigé = IF(ISBLANK(FactSales[TotalProductCost]), RELATED(DimProduct[StandardCost]) * FactSales[OrderQuantity], FactSales[TotalProductCost])
+		lineageTag: 5865cb85-ede2-4aab-990c-ac7320fcffc1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition FactSales = m
 		mode: import

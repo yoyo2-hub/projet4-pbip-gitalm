@@ -1,6 +1,7 @@
 table ColorFormats
 	lineageTag: 2522d95f-1090-4554-b3a1-fca8210243a5
 
+<<<<<<< HEAD
 	measure 'Couleur Fond Dynamique' =
 			
 			SELECTEDVALUE(ColorFormats[Background Color Format], "#CCCCCC")
@@ -10,6 +11,64 @@ table ColorFormats
 			
 			SELECTEDVALUE(ColorFormats[Font Color Format], "#000000")
 		lineageTag: 444d686b-6a40-4bd5-bad6-1d0e1802b04b
+=======
+	measure 'CA Réalisé Commercial' =
+			
+			SUM(FactSales[SalesAmount])
+		lineageTag: 5288825e-4c62-429a-8004-4cebc90412ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Objectif Commercial' =
+			
+			VAR AnneeSelectionnee =
+			    SELECTEDVALUE(DimDate[Année])
+			VAR Objectif =
+			    CALCULATE(
+			        SUM(ResellerSalesTargets[TargetAmount]),
+			        TREATAS(
+			            VALUES(DimEmployee[EmployeeKey]),
+			            ResellerSalesTargets[EmployeeKey]
+			        ),
+			        TREATAS(
+			            VALUES(DimDate[Année]),
+			            ResellerSalesTargets[Year]
+			        )
+			    )
+			RETURN
+			IF(
+			    ISBLANK(AnneeSelectionnee)
+			        || AnneeSelectionnee < 2017
+			        || AnneeSelectionnee > 2021,
+			    BLANK(),
+			    Objectif
+			)
+		lineageTag: 9aa121a4-023f-4a50-9f2a-eab25baaf627
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Taux Atteinte Commercial (%)' =
+			
+			DIVIDE(
+			    [CA Réalisé Commercial],
+			    [Objectif Commercial],
+			    BLANK()
+			)
+		lineageTag: c1ad97f3-c283-48e9-9826-eac547c3bbd3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Couleur Statut Objectif' =
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Taux Atteinte Commercial (%)]), "#808080",
+			    [Taux Atteinte Commercial (%)] >= 1, "#008000",
+			    [Taux Atteinte Commercial (%)] >= 0.8, "#FFA500",
+			    "#FF0000"
+			)
+		lineageTag: 8a981ada-8203-4377-b71e-62a2c28861d2
+>>>>>>> origin/main
 
 	column Color
 		dataType: string
