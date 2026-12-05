@@ -25,7 +25,6 @@ table FactSales
 		formatString: #,0
 		lineageTag: 14c6236a-4e82-4e1d-9e76-7e5356fd7066
 
-<<<<<<< HEAD
 	measure 'Rang Produit (Marge)' =
 			
 			IF(
@@ -58,7 +57,6 @@ table FactSales
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-=======
 	measure 'Coût total (réel ou estimé)' = SUM(FactSales[CoûtLigneCorrigé])
 		lineageTag: 067abda4-baab-49a2-ae80-81242e97e6fd
 
@@ -102,7 +100,6 @@ table FactSales
 		formatString: 0.00\ %;-0.00\ %;0.00\ %
 		lineageTag: 212c89c1-5881-4e91-b76d-69fab1c32a47
 
->>>>>>> origin/main
 	column SalesOrderNumber
 		dataType: string
 		lineageTag: e7a69595-aed5-490e-bde4-28052f9f0831

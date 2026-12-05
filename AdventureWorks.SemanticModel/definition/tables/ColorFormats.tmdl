@@ -1,7 +1,6 @@
 table ColorFormats
 	lineageTag: 2522d95f-1090-4554-b3a1-fca8210243a5
 
-<<<<<<< HEAD
 	measure 'Couleur Fond Dynamique' =
 			
 			SELECTEDVALUE(ColorFormats[Background Color Format], "#CCCCCC")
@@ -11,7 +10,7 @@ table ColorFormats
 			
 			SELECTEDVALUE(ColorFormats[Font Color Format], "#000000")
 		lineageTag: 444d686b-6a40-4bd5-bad6-1d0e1802b04b
-=======
+
 	measure 'CA Réalisé Commercial' =
 			
 			SUM(FactSales[SalesAmount])
@@ -68,7 +67,6 @@ table ColorFormats
 			    "#FF0000"
 			)
 		lineageTag: 8a981ada-8203-4377-b71e-62a2c28861d2
->>>>>>> origin/main
 
 	column Color
 		dataType: string
