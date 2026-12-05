@@ -1,0 +1,84 @@
+table DimEmployee
+	lineageTag: fb35d87a-1d20-434b-bc86-f0b107248ae6
+
+	column EmployeeKey
+		dataType: int64
+		isKey
+		lineageTag: 28c3ed41-4c26-4319-808a-deeeab17bf74
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+	column ParentEmployeeKey
+		dataType: int64
+		lineageTag: 34eec7e2-d5bd-4d34-abbd-79e9adcadae7
+		summarizeBy: none
+		sourceColumn: ParentEmployeeKey
+
+	column EmployeeNationalIDAlternateKey
+		dataType: string
+		lineageTag: 073e4c60-d764-4c38-8a07-bddd8fcee08e
+		summarizeBy: none
+		sourceColumn: EmployeeNationalIDAlternateKey
+
+	column FirstName
+		dataType: string
+		lineageTag: e002d5fb-9ae9-47ab-84e2-39a42e9a0a17
+		summarizeBy: none
+		sourceColumn: FirstName
+
+	column LastName
+		dataType: string
+		lineageTag: 8424e4d6-900a-4fc3-b81c-a6078e851a69
+		summarizeBy: none
+		sourceColumn: LastName
+
+	column FullName
+		dataType: string
+		lineageTag: 958c692f-91a0-4b04-9037-979969a50cb0
+		summarizeBy: none
+		sourceColumn: FullName
+
+	column Title
+		dataType: string
+		lineageTag: 38e81a55-16b6-4ae8-90ea-cec173c8ff12
+		summarizeBy: none
+		sourceColumn: Title
+
+	column EmailAddress
+		dataType: string
+		lineageTag: 14b76a34-4af9-4c66-91d9-34287222ccbe
+		summarizeBy: none
+		sourceColumn: EmailAddress
+
+	column SalesPersonFlag
+		dataType: boolean
+		lineageTag: 32d14574-28a7-4884-87a7-519d453c9be0
+		summarizeBy: none
+		sourceColumn: SalesPersonFlag
+
+	column DepartmentName
+		dataType: string
+		lineageTag: 3f59fde8-4495-4d02-9423-eb24aa31b938
+		summarizeBy: none
+		sourceColumn: DepartmentName
+
+	column Position
+		dataType: string
+		lineageTag: f3ea27aa-330e-43a9-ad79-cd43b4e5b8ea
+		summarizeBy: none
+		sourceColumn: Position
+
+	partition DimEmployee = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\DimEmployee.txt"), [Delimiter="#(tab)", Columns=27, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    SelectedCols = Table.SelectColumns(PromotedHeaders, {"EmployeeKey", "ParentEmployeeKey", "EmployeeNationalIDAlternateKey", "FirstName", "LastName", "Title", "EmailAddress", "SalesPersonFlag", "DepartmentName", "Position"}),
+				    AddedFullName = Table.AddColumn(SelectedCols, "FullName", each [FirstName] & " " & [LastName], type text),
+				    Typed = Table.TransformColumnTypes(AddedFullName, {{"EmployeeKey", Int64.Type}, {"ParentEmployeeKey", Int64.Type}, {"EmployeeNationalIDAlternateKey", type text}, {"FirstName", type text}, {"LastName", type text}, {"FullName", type text}, {"Title", type text}, {"EmailAddress", type text}, {"SalesPersonFlag", type logical}, {"DepartmentName", type text}, {"Position", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

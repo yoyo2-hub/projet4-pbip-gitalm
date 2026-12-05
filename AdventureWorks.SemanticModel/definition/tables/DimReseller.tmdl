@@ -1,0 +1,71 @@
+table DimReseller
+	lineageTag: 25f839b6-a5fa-4722-ad65-45c26841977b
+
+	column ResellerKey
+		dataType: int64
+		isKey
+		lineageTag: de1dac67-2f1c-409a-b584-0650ae74ded9
+		summarizeBy: none
+		sourceColumn: ResellerKey
+
+	column BusinessType
+		dataType: string
+		lineageTag: 26914e29-52f3-46cb-bd51-4cd770af1299
+		summarizeBy: none
+		sourceColumn: BusinessType
+
+	column ResellerName
+		dataType: string
+		lineageTag: 3d50d100-d278-4dad-a9bb-8e76dfa8c33e
+		summarizeBy: none
+		sourceColumn: ResellerName
+
+	column NumberEmployees
+		dataType: int64
+		lineageTag: 7dd14716-fb19-4093-8f72-2c73ba31a897
+		summarizeBy: none
+		sourceColumn: NumberEmployees
+
+	column ProductLine
+		dataType: string
+		lineageTag: 01ba4844-0075-447f-9016-a5abc22c3ddb
+		summarizeBy: none
+		sourceColumn: ProductLine
+
+	column AnnualSales
+		dataType: double
+		formatString: $#,0
+		lineageTag: 0240b2e0-1aba-418d-bdff-bede6622d2e6
+		summarizeBy: none
+		sourceColumn: AnnualSales
+
+	column City
+		dataType: string
+		lineageTag: d73fd914-54b7-43df-b63d-3867a09b21a8
+		summarizeBy: none
+		sourceColumn: City
+
+	column StateProvince
+		dataType: string
+		lineageTag: 4859f8bf-6250-41dc-9660-1f8e6ac84023
+		summarizeBy: none
+		sourceColumn: StateProvince
+
+	column Country
+		dataType: string
+		lineageTag: 7964d6c0-80cb-47bc-897b-62171d763460
+		summarizeBy: none
+		sourceColumn: Country
+
+	partition DimReseller = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\DimReseller.txt"), [Delimiter="#(tab)", Columns=23, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    SelectedCols = Table.SelectColumns(PromotedHeaders, {"ResellerKey", "BusinessType", "ResellerName", "NumberEmployees", "ProductLine", "AnnualSales", "DimGeography.City", "DimGeography.StateProvinceName", "DimGeography.EnglishCountryRegionName"}),
+				    RenamedCols = Table.RenameColumns(SelectedCols, {{"DimGeography.City", "City"}, {"DimGeography.StateProvinceName", "StateProvince"}, {"DimGeography.EnglishCountryRegionName", "Country"}}),
+				    Typed = Table.TransformColumnTypes(RenamedCols, {{"ResellerKey", Int64.Type}, {"BusinessType", type text}, {"ResellerName", type text}, {"NumberEmployees", Int64.Type}, {"ProductLine", type text}, {"AnnualSales", type number}, {"City", type text}, {"StateProvince", type text}, {"Country", type text}}, "en-US")
+				in
+				    Typed
+

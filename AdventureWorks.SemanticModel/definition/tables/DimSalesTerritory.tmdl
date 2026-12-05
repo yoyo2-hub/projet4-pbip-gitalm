@@ -1,0 +1,39 @@
+table DimSalesTerritory
+	lineageTag: 0eda716d-e853-45c1-bd71-009fca68932e
+
+	column SalesTerritoryKey
+		dataType: int64
+		isKey
+		lineageTag: c4f13949-060c-41db-a63f-5f20986f03aa
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+	column SalesTerritoryRegion
+		dataType: string
+		lineageTag: d7ba5a61-93c8-4313-96bf-c66df41f1af3
+		summarizeBy: none
+		sourceColumn: SalesTerritoryRegion
+
+	column SalesTerritoryCountry
+		dataType: string
+		lineageTag: 0c3bf957-ecc0-4067-bc2c-7285e0275d26
+		summarizeBy: none
+		sourceColumn: SalesTerritoryCountry
+
+	column SalesTerritoryGroup
+		dataType: string
+		lineageTag: fab194c1-0e05-43a9-8b77-81380717bfb4
+		summarizeBy: none
+		sourceColumn: SalesTerritoryGroup
+
+	partition DimSalesTerritory = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\DimSalesTerritory.txt"), [Delimiter="#(tab)", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    SelectedCols = Table.SelectColumns(PromotedHeaders, {"SalesTerritoryKey", "SalesTerritoryRegion", "SalesTerritoryCountry", "SalesTerritoryGroup"}),
+				    Typed = Table.TransformColumnTypes(SelectedCols, {{"SalesTerritoryKey", Int64.Type}, {"SalesTerritoryRegion", type text}, {"SalesTerritoryCountry", type text}, {"SalesTerritoryGroup", type text}}, "en-US")
+				in
+				    Typed
+

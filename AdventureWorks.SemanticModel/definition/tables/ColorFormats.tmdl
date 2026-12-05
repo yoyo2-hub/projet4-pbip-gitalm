@@ -1,0 +1,32 @@
+table ColorFormats
+	lineageTag: 2522d95f-1090-4554-b3a1-fca8210243a5
+
+	column Color
+		dataType: string
+		isKey
+		lineageTag: 379ed557-3c33-4297-b746-61262772908c
+		summarizeBy: none
+		sourceColumn: Color
+
+	column 'Background Color Format'
+		dataType: string
+		lineageTag: 0df62e21-e491-40a1-9db3-294160a9886a
+		summarizeBy: none
+		sourceColumn: Background Color Format
+
+	column 'Font Color Format'
+		dataType: string
+		lineageTag: f7fd4ae7-a451-435b-9a05-1d858a011d26
+		summarizeBy: none
+		sourceColumn: Font Color Format
+
+	partition ColorFormats = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\ColorFormats.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders, {{"Color", type text}, {"Background Color Format", type text}, {"Font Color Format", type text}}, "en-US")
+				in
+				    Typed
+

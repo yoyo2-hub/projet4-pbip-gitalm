@@ -1,0 +1,26 @@
+table DimEmployeeSalesTerritory
+	isHidden
+	lineageTag: 21aa0804-a4d7-4b86-aa9f-76ef8cedac56
+
+	column EmployeeKey
+		dataType: int64
+		lineageTag: 3b93d596-f38b-48ab-a6b1-2e4629f6e945
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+	column SalesTerritoryKey
+		dataType: int64
+		lineageTag: 96a765c3-1128-475d-b493-c8103f348e6e
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+	partition DimEmployeeSalesTerritory = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\DimEmployeeSalesTerritory.txt"), [Delimiter="#(tab)", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders, {{"EmployeeKey", Int64.Type}, {"SalesTerritoryKey", Int64.Type}}, "en-US")
+				in
+				    Typed
+

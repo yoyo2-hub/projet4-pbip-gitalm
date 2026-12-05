@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "v30000000000000000005",
+  "position": {
+    "x": 24,
+    "y": 246,
+    "z": 5000,
+    "height": 450,
+    "width": 1232,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "FullName"
+                }
+              },
+              "queryRef": "DimEmployee.FullName",
+              "nativeQueryRef": "FullName"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSales"
+                    }
+                  },
+                  "Property": "Chiffre d'affaires"
+                }
+              },
+              "queryRef": "FactSales.Chiffre d'affaires",
+              "nativeQueryRef": "Chiffre d'affaires"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ResellerSalesTargets"
+                    }
+                  },
+                  "Property": "Objectif de ventes"
+                }
+              },
+              "queryRef": "ResellerSalesTargets.Objectif de ventes",
+              "nativeQueryRef": "Objectif de ventes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ResellerSalesTargets"
+                    }
+                  },
+                  "Property": "Écart vs Objectif"
+                }
+              },
+              "queryRef": "ResellerSalesTargets.Écart vs Objectif",
+              "nativeQueryRef": "Écart vs Objectif"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ResellerSalesTargets"
+                    }
+                  },
+                  "Property": "Taux d'atteinte (%)"
+                }
+              },
+              "queryRef": "ResellerSalesTargets.Taux d'atteinte (%)",
+              "nativeQueryRef": "Taux d'atteinte (%)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

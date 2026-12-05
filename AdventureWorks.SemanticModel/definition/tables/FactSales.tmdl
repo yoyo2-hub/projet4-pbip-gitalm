@@ -1,0 +1,158 @@
+table FactSales
+	lineageTag: d804be42-a7e5-4bb7-a0a1-bcea9ad70fd2
+
+	measure 'Chiffre d''affaires' = SUM(FactSales[SalesAmount])
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		lineageTag: d744b07d-cc9c-4c31-b5a9-97f5a6f82a8f
+
+	measure 'Coût total' = SUM(FactSales[TotalProductCost])
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		lineageTag: d2b93f8e-8c0e-4af8-b7f4-7fe95f5e3aa5
+
+	measure 'Marge brute' = [Chiffre d'affaires] - [Coût total]
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		lineageTag: d12edaad-cbf0-40bb-abe8-19ad6eab89c6
+
+	measure 'Taux de marge (%)' = DIVIDE([Marge brute], [Chiffre d'affaires])
+		formatString: 0.0%
+		lineageTag: cee7c314-3c43-4f45-b960-d1c8a82fc34f
+
+	measure 'Quantité vendue' = SUM(FactSales[OrderQuantity])
+		formatString: #,0
+		lineageTag: ddf94658-9bcb-4e1b-9005-b84cf46cc930
+
+	measure 'Nombre de commandes' = DISTINCTCOUNT(FactSales[SalesOrderNumber])
+		formatString: #,0
+		lineageTag: 14c6236a-4e82-4e1d-9e76-7e5356fd7066
+
+	column SalesOrderNumber
+		dataType: string
+		lineageTag: e7a69595-aed5-490e-bde4-28052f9f0831
+		summarizeBy: none
+		sourceColumn: SalesOrderNumber
+
+	column SalesOrderLineNumber
+		dataType: int64
+		lineageTag: 07abf727-3037-4f8e-a0cc-344c8a8c91f0
+		summarizeBy: sum
+		sourceColumn: SalesOrderLineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 81665676-4a95-41f1-9e66-2d1b0e20a398
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DueDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: cb2d5f9d-8c50-49a9-9931-3fae66c4a1fc
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		variation Variation
+			isDefault
+			relationship: 88d05b93-30ca-4f9c-8129-4866fc80c740
+			defaultHierarchy: LocalDateTable_9aeb7eba-d365-4bfb-af2a-0514008c648e.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ShipDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 5ed80b6e-04f8-4cce-95de-c10cab8b807c
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+		variation Variation
+			isDefault
+			relationship: 9a522ade-b1c3-4255-84f8-e83e66ca6e32
+			defaultHierarchy: LocalDateTable_046dd5f8-888e-4f95-ab46-74f3da84d888.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		lineageTag: b331829a-7a25-491a-80b6-1064f7141559
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column ResellerKey
+		dataType: int64
+		isHidden
+		lineageTag: 4454b27b-a2c1-4d37-b93f-7e66a708f29b
+		summarizeBy: none
+		sourceColumn: ResellerKey
+
+	column PromotionKey
+		dataType: int64
+		isHidden
+		lineageTag: a8eb93f0-4ed7-4718-96e0-a84fad98df24
+		summarizeBy: count
+		sourceColumn: PromotionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeKey
+		dataType: int64
+		isHidden
+		lineageTag: b9f663f5-e81e-46ec-89d8-75c05c461dd8
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+	column SalesTerritoryKey
+		dataType: int64
+		isHidden
+		lineageTag: 7b570316-8ab8-4ef4-8688-826336a2dbe5
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+	column OrderQuantity
+		dataType: int64
+		lineageTag: d6298482-3dcf-4858-90ad-9af2a514010a
+		summarizeBy: sum
+		sourceColumn: OrderQuantity
+
+	column UnitPrice
+		dataType: double
+		formatString: $#,0.00
+		lineageTag: c0c2711c-9b21-4c40-873d-218ab6793225
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalProductCost
+		dataType: double
+		formatString: $#,0.00
+		lineageTag: 92e53c92-bedd-4960-bed5-6927e209c140
+		summarizeBy: sum
+		sourceColumn: TotalProductCost
+
+	column SalesAmount
+		dataType: double
+		formatString: $#,0.00
+		lineageTag: 12f34701-4b76-4e21-909f-c3e20dbbfebb
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    CoreCols = {"SalesOrderNumber", "SalesOrderLineNumber", "OrderDate", "DueDate", "ShipDate", "ProductKey", "ResellerKey", "PromotionKey", "EmployeeKey", "SalesTerritoryKey", "OrderQuantity", "UnitPrice", "TotalProductCost", "SalesAmount"},
+				    Source = Folder.Files(DataFolderPath & "\FactSales"),
+				    FilteredFiles = Table.SelectRows(Source, each Text.EndsWith(Text.Lower([Name]), ".xlsx") and not Text.StartsWith([Name], "~$")),
+				    ExtractedSheets = Table.AddColumn(FilteredFiles, "Data", each Table.SelectColumns(Table.SelectRows(Excel.Workbook([Content], true), each [Kind] = "Sheet"){0}[Data], CoreCols)),
+				    Combined = Table.Combine(ExtractedSheets[Data]),
+				    ReplacedNulls = Table.ReplaceValue(Combined, "NULL", null, Replacer.ReplaceValue, {"OrderDate", "DueDate", "ShipDate", "TotalProductCost"}),
+				    Typed = Table.TransformColumnTypes(ReplacedNulls, {{"SalesOrderNumber", type text}, {"SalesOrderLineNumber", Int64.Type}, {"OrderDate", type date}, {"DueDate", type date}, {"ShipDate", type date}, {"ProductKey", Int64.Type}, {"ResellerKey", Int64.Type}, {"PromotionKey", Int64.Type}, {"EmployeeKey", Int64.Type}, {"SalesTerritoryKey", Int64.Type}, {"OrderQuantity", Int64.Type}, {"UnitPrice", type number}, {"TotalProductCost", type number}, {"SalesAmount", type number}}, "en-US")
+				in
+				    Typed
+

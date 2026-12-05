@@ -1,0 +1,64 @@
+table DimDate
+	lineageTag: 406e294b-1325-4d4f-a237-3f316df71eb3
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 0b30e873-9d29-4586-8710-a4ca973141d2
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Année
+		dataType: int64
+		lineageTag: a9c99f1e-243c-47a5-a78a-562553358e73
+		summarizeBy: none
+		sourceColumn: [Année]
+
+	column NuméroMois
+		dataType: int64
+		lineageTag: 75b660c5-c86a-41f8-9ba2-a87408c96ecf
+		summarizeBy: none
+		sourceColumn: [NuméroMois]
+
+	column Mois
+		dataType: string
+		lineageTag: c6873fae-99f3-42ad-8bd0-51cef27eea21
+		summarizeBy: none
+		sourceColumn: [Mois]
+		sortByColumn: NuméroMois
+
+	column AnnéeMois
+		dataType: string
+		lineageTag: 4d3b9318-1571-459e-a7a1-f26893427918
+		summarizeBy: none
+		sourceColumn: [AnnéeMois]
+		sortByColumn: AnnéeMoisTri
+
+	column AnnéeMoisTri
+		dataType: int64
+		isHidden
+		lineageTag: f0cf450d-9b81-434c-bfd2-c777a424fcea
+		summarizeBy: none
+		sourceColumn: [AnnéeMoisTri]
+
+	column Trimestre
+		dataType: string
+		lineageTag: f9d63e3e-c39e-4682-9246-588c965a68dc
+		summarizeBy: none
+		sourceColumn: [Trimestre]
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+					CALENDAR(DATE(2017, 1, 1), DATE(2023, 12, 31)),
+					"Année", YEAR([Date]),
+					"NuméroMois", MONTH([Date]),
+					"Mois", FORMAT([Date], "mmm"),
+					"AnnéeMois", FORMAT([Date], "yyyy-mm"),
+					"AnnéeMoisTri", YEAR([Date]) * 100 + MONTH([Date]),
+					"Trimestre", "T" & QUARTER([Date])
+				)
+

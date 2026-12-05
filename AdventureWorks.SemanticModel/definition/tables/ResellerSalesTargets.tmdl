@@ -1,0 +1,68 @@
+table ResellerSalesTargets
+	lineageTag: 79eef4c5-24a0-44a5-bb4a-90877cef961f
+
+	measure 'Objectif de ventes' = SUM(ResellerSalesTargets[TargetAmount])
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		lineageTag: a0cad91a-0ddb-4422-91b3-29b9a01b78ec
+
+	measure 'Écart vs Objectif' = [Chiffre d'affaires] - [Objectif de ventes]
+		formatString: +$#,0.00;-$#,0.00;$#,0.00
+		lineageTag: 09842253-8a79-478e-ae61-5c4d425ea8cc
+
+	measure 'Taux d''atteinte (%)' = DIVIDE([Chiffre d'affaires], [Objectif de ventes])
+		formatString: 0.0%
+		lineageTag: 07f483b7-5a4a-49f8-96d2-333433ec9019
+
+	column Year
+		dataType: int64
+		lineageTag: bd04fa82-0933-4758-86b3-c4dd2c8e691a
+		summarizeBy: none
+		sourceColumn: Year
+
+	column EmployeeID
+		dataType: string
+		lineageTag: 71ea3d13-ed0e-4242-be64-2a843c5e6f99
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+	column EmployeeKey
+		dataType: int64
+		isHidden
+		lineageTag: 3a11184a-f658-4f4d-b64c-b935e8c622eb
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+	column TargetDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c2a3891d-6753-4681-8e5c-5b187b9a4990
+		summarizeBy: none
+		sourceColumn: TargetDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TargetAmount
+		dataType: double
+		formatString: $#,0
+		lineageTag: b5d095e8-87d5-4e0e-a373-99a4e680b9c1
+		summarizeBy: sum
+		sourceColumn: TargetAmount
+
+	partition ResellerSalesTargets = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\ResellerSalesTargets.csv"), [Delimiter=",", Columns=14, Encoding=1200, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Unpivoted = Table.UnpivotOtherColumns(PromotedHeaders, {"Year", "EmployeeID"}, "MonthCode", "TargetRaw"),
+				    FilteredDash = Table.SelectRows(Unpivoted, each [TargetRaw] <> "-" and [TargetRaw] <> ""),
+				    AddedMonth = Table.AddColumn(FilteredDash, "MonthNum", each Int64.From(Text.Middle([MonthCode], 1, 2)), Int64.Type),
+				    AddedDate = Table.AddColumn(AddedMonth, "TargetDate", each #date(Int64.From([Year]), [MonthNum], 1), type date),
+				    AddedAmount = Table.AddColumn(AddedDate, "TargetAmount", each Number.From([TargetRaw], "en-US") * 1000, type number),
+				    MergedEmp = Table.NestedJoin(AddedAmount, {"EmployeeID"}, DimEmployee, {"EmployeeNationalIDAlternateKey"}, "Emp", JoinKind.LeftOuter),
+				    ExpandedEmp = Table.ExpandTableColumn(MergedEmp, "Emp", {"EmployeeKey"}, {"EmployeeKey"}),
+				    SelectedCols = Table.SelectColumns(ExpandedEmp, {"Year", "EmployeeID", "EmployeeKey", "TargetDate", "TargetAmount"}),
+				    Typed = Table.TransformColumnTypes(SelectedCols, {{"Year", Int64.Type}, {"EmployeeID", type text}, {"EmployeeKey", Int64.Type}, {"TargetDate", type date}, {"TargetAmount", type number}}, "en-US")
+				in
+				    Typed
+

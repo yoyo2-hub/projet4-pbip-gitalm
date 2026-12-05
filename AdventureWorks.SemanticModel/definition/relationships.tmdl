@@ -1,0 +1,51 @@
+relationship FactSales_DimProduct
+	fromColumn: FactSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship FactSales_DimEmployee
+	fromColumn: FactSales.EmployeeKey
+	toColumn: DimEmployee.EmployeeKey
+
+relationship FactSales_DimReseller
+	fromColumn: FactSales.ResellerKey
+	toColumn: DimReseller.ResellerKey
+
+relationship FactSales_DimSalesTerritory
+	fromColumn: FactSales.SalesTerritoryKey
+	toColumn: DimSalesTerritory.SalesTerritoryKey
+
+relationship FactSales_DimDate
+	fromColumn: FactSales.OrderDate
+	toColumn: DimDate.Date
+
+relationship DimProduct_ColorFormats
+	fromColumn: DimProduct.Color
+	toColumn: ColorFormats.Color
+
+relationship ResellerSalesTargets_DimEmployee
+	fromColumn: ResellerSalesTargets.EmployeeKey
+	toColumn: DimEmployee.EmployeeKey
+
+relationship ResellerSalesTargets_DimDate
+	fromColumn: ResellerSalesTargets.TargetDate
+	toColumn: DimDate.Date
+
+relationship DimEmployeeSalesTerritory_DimEmployee
+	fromColumn: DimEmployeeSalesTerritory.EmployeeKey
+	toColumn: DimEmployee.EmployeeKey
+
+relationship DimEmployeeSalesTerritory_DimSalesTerritory
+	isActive: false
+	fromColumn: DimEmployeeSalesTerritory.SalesTerritoryKey
+	toColumn: DimSalesTerritory.SalesTerritoryKey
+
+relationship 88d05b93-30ca-4f9c-8129-4866fc80c740
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactSales.DueDate
+	toColumn: LocalDateTable_9aeb7eba-d365-4bfb-af2a-0514008c648e.Date
+
+relationship 9a522ade-b1c3-4255-84f8-e83e66ca6e32
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactSales.ShipDate
+	toColumn: LocalDateTable_046dd5f8-888e-4f95-ab46-74f3da84d888.Date
+

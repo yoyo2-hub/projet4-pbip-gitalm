@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "v40000000000000000004",
+  "position": {
+    "x": 563.72581800812043,
+    "y": 96.603773584905667,
+    "z": 4000,
+    "height": 600,
+    "width": 692,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimReseller"
+                    }
+                  },
+                  "Property": "ResellerName"
+                }
+              },
+              "queryRef": "DimReseller.ResellerName",
+              "nativeQueryRef": "ResellerName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimReseller"
+                    }
+                  },
+                  "Property": "BusinessType"
+                }
+              },
+              "queryRef": "DimReseller.BusinessType",
+              "nativeQueryRef": "BusinessType"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimReseller"
+                    }
+                  },
+                  "Property": "Country"
+                }
+              },
+              "queryRef": "DimReseller.Country",
+              "nativeQueryRef": "Country"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSales"
+                    }
+                  },
+                  "Property": "Nombre de commandes"
+                }
+              },
+              "queryRef": "FactSales.Nombre de commandes",
+              "nativeQueryRef": "Nombre de commandes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSales"
+                    }
+                  },
+                  "Property": "Chiffre d'affaires"
+                }
+              },
+              "queryRef": "FactSales.Chiffre d'affaires",
+              "nativeQueryRef": "Chiffre d'affaires"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

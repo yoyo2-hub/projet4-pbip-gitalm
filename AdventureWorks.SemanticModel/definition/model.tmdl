@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Erreurs dans les requêtes qui ont été chargées sur 02/12/2026 00:48:18.
+queryGroup 'Erreurs des requêtes – 02/12/2026 00:48:18'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBI_QueryOrder = ["FactSales","DimProduct","DimEmployee","DimReseller","DimSalesTerritory","DimEmployeeSalesTerritory","ColorFormats","ResellerSalesTargets","DataFolderPath","Erreurs dans FactSales"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table FactSales
+ref table DimProduct
+ref table DimEmployee
+ref table DimReseller
+ref table DimSalesTerritory
+ref table DimEmployeeSalesTerritory
+ref table ColorFormats
+ref table ResellerSalesTargets
+ref table DimDate
+ref table DateTableTemplate_7b30b9ca-b835-4f50-9229-42d7c2a4f128
+ref table LocalDateTable_9aeb7eba-d365-4bfb-af2a-0514008c648e
+ref table LocalDateTable_046dd5f8-888e-4f95-ab46-74f3da84d888
+
